@@ -1,8 +1,9 @@
-package com.EmployeeManagement;
+package com.Employee;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Project {
+public class Project implements Serializable{
 	private String projectId;
     private String title;
     private int durationMonths;
@@ -41,4 +42,6 @@ public class Project {
 	public void setTeam(List<TeamMember> team) {
 		this.team = team;
 	}
+    
+    
 }

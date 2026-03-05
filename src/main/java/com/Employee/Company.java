@@ -1,9 +1,13 @@
-package com.EmployeeManagement;
+package com.Employee;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class Company {
-	private String company;          // must match JSON key
+import com.EmployeeManagement.Employee;
+
+public class Company implements Serializable{
+
+    private String company;          // must match JSON key
     private List<Employee> employees;
 
     public Company() {}              // default constructor required

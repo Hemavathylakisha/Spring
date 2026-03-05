@@ -80,4 +80,32 @@ public class Service {
 		        System.out.println(json);
 		        con.close();
 	}
+	
+public void storeEmployee(com.Employee.Employee emp) throws IOException, ClassNotFoundException,JsonProcessingException {
+		
+		//Java obj - serializable - only stores(write only), not read
+		
+        FileOutputStream fos = new FileOutputStream("resources/storeemployees.ser");
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+
+        oos.writeObject(emp);
+
+        oos.close();
+
+        System.out.println("Employee saved to storeemployees.ser");
+        
+        //Deserializable - read only(stored file)
+        FileInputStream fis = new FileInputStream("resources/storeemployees.ser");
+        ObjectInputStream ois = new ObjectInputStream(fis);
+
+        com.Employee.Employee remp = (com.Employee.Employee) ois.readObject();
+
+        System.out.println(remp.getName());
+        
+        System.out.println("Return as JSON format");
+        
+        ObjectMapper mapper=new ObjectMapper();
+        String json=mapper.writerWithDefaultPrettyPrinter().writeValueAsString(remp);
+        System.out.println(json);
+	}
 }

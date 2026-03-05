@@ -1,6 +1,8 @@
-package com.EmployeeManagement;
+package com.Employee;
 
-public class TeamMember {
+import java.io.Serializable;
+
+public class TeamMember implements Serializable{
 	private int memberId;
     private String name;
     private String role;
@@ -31,4 +33,6 @@ public class TeamMember {
 		this.role = role;
 	}
     
+    
 }
+
